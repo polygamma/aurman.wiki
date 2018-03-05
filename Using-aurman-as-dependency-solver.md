@@ -153,3 +153,7 @@ In case of **no valid solution**, the content of **stdout** is not strictly defi
 !! we could not find a solution
 !! if you think that there should be one, rerun aurman with the --deep_search flag
 ```
+
+**Notice**: For parsing of those messages see `src/aurman/classes.py` -> `class DepAlgoFoundProblems` and all *subclasses*
+
+`def __repr__` defines the error messages.
