@@ -53,17 +53,17 @@ Hence the **whole output** is of the following form:
 
 [
     valid_solutions, 
-    installed_system.differences_between_systems([sol_tuple[0] for sol_tuple in sol_tuples])
+    installed_system.differences_between_systems(...)
 ]
 
 ```
-`valid_solutions` first
+##### `valid_solutions` explained
 
 ```py
 
 [
     [solution1, solution2, ...], 
-    installed_system.differences_between_systems([sol_tuple[0] for sol_tuple in sol_tuples])
+    installed_system.differences_between_systems(...)
 ]
 
 ```
@@ -75,7 +75,7 @@ Hence the **whole output** is of the following form:
         solution2,
         ...
     ], 
-    installed_system.differences_between_systems([sol_tuple[0] for sol_tuple in sol_tuples])
+    installed_system.differences_between_systems(...)
 ]
 
 ```
@@ -87,7 +87,7 @@ Hence the **whole output** is of the following form:
         [package1, package2, ...],
         ...
     ], 
-    installed_system.differences_between_systems([sol_tuple[0] for sol_tuple in sol_tuples])
+    installed_system.differences_between_systems(...)
 ]
 
 ```
@@ -107,7 +107,7 @@ Hence the **whole output** is of the following form:
         ],
         ...
     ], 
-    installed_system.differences_between_systems([sol_tuple[0] for sol_tuple in sol_tuples])
+    installed_system.differences_between_systems(...)
 ]
 
 ```
@@ -127,19 +127,19 @@ Hence the **whole output** is of the following form:
         ],
         ...
     ], 
-    installed_system.differences_between_systems([sol_tuple[0] for sol_tuple in sol_tuples])
+    installed_system.differences_between_systems(...)
 ]
 
 ```
 
-**Notice**: for the currently possible values for the package see `src/aurman/classes.py` -> `class Package` -> `def __init__`
+**Notice**: for the currently possible values for the package see:
+`src/aurman/classes.py` &rightarrow; `class Package` &rightarrow; `def __init__`
 
 
 ***
 
 
-`installed_system.differences_between_systems([sol_tuple[0] for sol_tuple in sol_tuples])` is best 
-explained with the documentation from the sourcecode
+##### `installed_system.differences_between_systems(...)` explained 
 ```py
 def differences_between_systems(self, other_systems: Sequence['System']) -> Tuple[
     Tuple[Set['Package'], Set['Package']], List[Tuple[Set['Package'], Set['Package']]]]:
@@ -421,11 +421,11 @@ Example output for `aurmansolver -S arch-audit-git`:
 ]
 
 ```
-**Notice**: `type_of` may contain `AUR_PACKAGE`, `DEVEL_PACKAGE` or `REPO_PACKAGE`
+**Notice**: `type_of` may contain `AUR_PACKAGE`, `DEVEL_PACKAGE`, `REPO_PACKAGE` or `PACKAGE_NOT_REPO_NOT_AUR`
 
 `DEVEL_PACKAGE` packages are AUR packages, but with a development ending as it was detected by aurman.
 
-For the possible Enum values see `src/aurman/classes.py` -> `class PossibleTypes`
+For the possible Enum values see `src/aurman/classes.py` &rightarrow; `class PossibleTypes`
 
 **Example explained**: 
 2 possible solutions are availabe.
@@ -483,6 +483,6 @@ In case of **no valid solution**, the content of **stdout** is not strictly defi
 !! if you think that there should be one, rerun aurman with the --deep_search flag
 ```
 
-**Notice**: For parsing of those messages see `src/aurman/classes.py` -> `class DepAlgoFoundProblems` and all *subclasses*
-
+**Notice**: For parsing of those messages see:
+`src/aurman/classes.py` &rightarrow; `class DepAlgoFoundProblems` and all *subclasses*
 `def __repr__` defines the error messages.
