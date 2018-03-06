@@ -1,22 +1,41 @@
+## Overview
+
+The dependency solving of `aurman` differs strongly from other dependency solvers.
+###### deep_search
+`aurman` is able to calculate solutions for dependency problems independent from the currently installed system.
+Hence the solving is much more powerful, since it allows to find solutions which are not influenced by the system of the user.
+This may be useful, if there are conflicts between packages you wish to install and packages which are already installed, so that they do not allow the installing of the new packages.
+These conflicts may only be solved adequate, if the dependency solving itself calculates the complete dependency chains and hence the complete solutions starting with the assumption: 0 packages installed.
+> Notice: Since this is not always needed, it is not activated by default, but may be enabled with `--deep_search`
+
+###### bootstrapping of packages
+There are packages which may not be installed by a *naive* dependency solving approach.
+e.g. `mingw-w64-gcc` (https://aur.archlinux.org/packages/mingw-w64-gcc)
+In order to install this package, `mingw-w64-gcc-base` needs to be installed in order to allow building of `mingw-w64-crt` but must be removed afterwards, since it is conflicting with `mingw-w64-gcc` (the package one wants to install)
+`aurman` is capable of solving those dependency chains.
+
+###### hypothetical appending of packages
+In order to validate solutions in the last instance, `aurman` has implemented hypothetical appending of packages.
+Hence `aurman` is able to calculate resulting systems without the need to install anything.
+
 ## Benchmarks - these results are on my machine, your mileage may vary
+### normal
+- ##### one package
+  - `-S ros-indigo-desktop-full`: 0.13 seconds (**valid** solution)
+  - `-S plasma-git-meta`: 0.09 seconds (**invalid** solution)
+  - `-S mingw-w64-gcc`: 0.05 seconds (**valid** solution)
+- ##### multiple packages
+  - `-S ros-indigo-desktop-full plasma-git-meta mingw-w64-gcc`: 0.72 seconds (**invalid** solution)
+  - `-S ros-indigo-desktop-full ros-lunar-desktop mingw-w64-gcc`: 0.19 seconds (**valid** solution)
 
 ### deep_search
-#### one package
-- `-S --deep_search ros-indigo-desktop-full`: 2.73 seconds (valid solution)
-- `-S --deep_search plasma-git-meta`: 1.41 seconds (invalid solution)
-- `-S --deep_search mingw-w64-gcc`: 0.02 seconds (valid solution)
-#### multiple packages
-- `-S --deep_search ros-indigo-desktop-full plasma-git-meta mingw-w64-gcc`: 4.81 seconds (invalid solution)
-- `-S --deep_search ros-indigo-desktop-full ros-lunar-desktop mingw-w64-gcc`: 6.74 seconds (valid solution)
-
-### normal
-#### one package
-- `-S ros-indigo-desktop-full`: 0.13 seconds (valid solution)
-- `-S plasma-git-meta`: 0.09 seconds (invalid solution)
-- `-S mingw-w64-gcc`: 0.05 seconds (valid solution)
-#### multiple packages
-- `-S ros-indigo-desktop-full plasma-git-meta mingw-w64-gcc`: 0.72 seconds (invalid solution)
-- `-S ros-indigo-desktop-full ros-lunar-desktop mingw-w64-gcc`: 0.19 seconds (valid solution)
+- ##### one package
+  - `-S --deep_search ros-indigo-desktop-full`: 2.73 seconds (**valid** solution)
+  - `-S --deep_search plasma-git-meta`: 1.41 seconds (**invalid** solution)
+  - `-S --deep_search mingw-w64-gcc`: 0.02 seconds (**valid** solution)
+- ##### multiple packages
+  - `-S --deep_search ros-indigo-desktop-full plasma-git-meta mingw-w64-gcc`: 4.81 seconds (**invalid** solution)
+  - `-S --deep_search ros-indigo-desktop-full ros-lunar-desktop mingw-w64-gcc`: 6.74 seconds (**valid** solution)
 
 ## Algorithm description
 
