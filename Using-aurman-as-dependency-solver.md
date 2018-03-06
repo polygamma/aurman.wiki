@@ -141,63 +141,63 @@ Hence the **whole output** is of the following form:
 `installed_system.differences_between_systems([sol_tuple[0] for sol_tuple in sol_tuples])` is best 
 explained with the documentation from the sourcecode
 ```py
-    def differences_between_systems(self, other_systems: Sequence['System']) -> Tuple[
-        Tuple[Set['Package'], Set['Package']], List[Tuple[Set['Package'], Set['Package']]]]:
-        """
-        Evaluates differences between this (.self) system and other systems.
+def differences_between_systems(self, other_systems: Sequence['System']) -> Tuple[
+    Tuple[Set['Package'], Set['Package']], List[Tuple[Set['Package'], Set['Package']]]]:
+    """
+    Evaluates differences between this (.self) system and other systems.
 
-        :param other_systems:   The other systems.
-        :return:
+    :param other_systems:   The other systems.
+    :return:
 
-                                NOTICE: NONE of the following items
-                                contains packages, which
-                                are ALREADY INSTALLED on this
-                                system AND will NOT be REMOVED!
-                                In short: Do not show,
-                                what does not change!
+                            NOTICE: NONE of the following items
+                            contains packages, which
+                            are ALREADY INSTALLED on this
+                            system AND will NOT be REMOVED!
+                            In short: Do not show,
+                            what does not change!
 
-                                NOTICE FOR NOTICE:  Packages with another
-                                                    version are OTHER packages
-                                                    hence UPDATES will be listed as
-                                                    old package removed,
-                                                    new package installed
+                            NOTICE FOR NOTICE:  Packages with another
+                                                version are OTHER packages
+                                                hence UPDATES will be listed as
+                                                old package removed,
+                                                new package installed
 
-                                LAST NOTICE: tl;dr read the sourcecode!
+                            LAST NOTICE: tl;dr read the sourcecode!
 
-                                A tuple containing two items:
+                            A tuple containing two items:
 
-                                    First item:
-                                        Tuple containing two items:
+                                First item:
+                                    Tuple containing two items:
+                                        First item:
+                                            installed packages in comparison to this system,
+                                            which are installed in ALL other systems
+                                        Second item:
+                                            uninstalled packages in comparison to this system,
+                                            which are in ALL other systems NOT installed and HENCE
+                                            uninstalled in comparison to this system
+
+                                Second item:
+                                    List containing tuples with two items each:
+                                        For the i-th tuple (all in all as many tuples as other systems):
                                             First item:
                                                 installed packages in comparison to this system,
-                                                which are installed in ALL other systems
+                                                which are installed in the i-th other system
+                                                but NOT in ALL other systems
                                             Second item:
                                                 uninstalled packages in comparison to this system,
-                                                which are in ALL other systems NOT installed and HENCE
-                                                uninstalled in comparison to this system
+                                                which are in the i-th other system NOT installed
+                                                and HENCE uninstalled in comparison to this system
+                                                but NOT in ALL other systems not installed
 
-                                    Second item:
-                                        List containing tuples with two items each:
-                                            For the i-th tuple (all in all as many tuples as other systems):
-                                                First item:
-                                                    installed packages in comparison to this system,
-                                                    which are installed in the i-th other system
-                                                    but NOT in ALL other systems
-                                                Second item:
-                                                    uninstalled packages in comparison to this system,
-                                                    which are in the i-th other system NOT installed
-                                                    and HENCE uninstalled in comparison to this system
-                                                    but NOT in ALL other systems not installed
+                            REALLY LAST NOTICE (promised):
+                                                            To get all packages which will be installed
+                                                            with the i-th solution,
+                                                            union of the installed packages in ALL other systems
+                                                            and the installed packages of the i-th other system is
+                                                            the answer
 
-                                REALLY LAST NOTICE (promised):
-                                                                To get all packages which will be installed
-                                                                with the i-th solution,
-                                                                union of the installed packages in ALL other systems
-                                                                and the installed packages of the i-th other system is
-                                                                the answer
-
-                                                                same for the uninstalled packages
-        """
+                                                            same for the uninstalled packages
+    """
 ```
 
 ### Example
