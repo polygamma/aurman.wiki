@@ -4,18 +4,25 @@ The dependency solving of `aurman` differs strongly from other dependency solver
 ##### deep_search
 `aurman` is able to calculate solutions for dependency problems independent from the currently installed system.
 Hence the solving is much more powerful, since it allows to find solutions which are not influenced by the system of the user.
+
 This may be useful, if there are conflicts between packages you wish to install and packages which are already installed, so that they do not allow the installing of the new packages.
+
 These conflicts may only be solved adequate, if the dependency solving itself calculates the complete dependency chains and hence the complete solutions starting with the assumption: 0 packages installed.
+
 > Notice: Since this is not always needed, it is not activated by default, but may be enabled with `--deep_search`
 
 ##### bootstrapping of packages
 There are packages which may not be installed by a *naive* dependency solving approach.
+
 e.g. `mingw-w64-gcc` (https://aur.archlinux.org/packages/mingw-w64-gcc)
+
 In order to install this package, `mingw-w64-gcc-base` needs to be installed in order to allow building of `mingw-w64-crt` but must be removed afterwards, since it is conflicting with `mingw-w64-gcc` (the package one wants to install)
+
 `aurman` is capable of solving those dependency chains.
 
 ##### hypothetical appending of packages
 In order to validate solutions in the last instance, `aurman` has implemented hypothetical appending of packages.
+
 Hence `aurman` is able to calculate resulting systems without the need to install anything.
 
 ## Benchmarks - these results are on my machine, your mileage may vary
