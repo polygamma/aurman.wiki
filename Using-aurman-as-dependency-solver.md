@@ -204,7 +204,7 @@ def differences_between_systems(self, other_systems: Sequence['System']) -> Tupl
 ### Example
 
 Example output for `aurmansolver -S arch-audit-git`:
-```
+```json
 [
     [
         [
