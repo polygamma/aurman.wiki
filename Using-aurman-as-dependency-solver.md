@@ -440,13 +440,13 @@ There is no such package which will be deleted in all solutions
 
 In the first solution `rust` will be installed as package, which will not be installed in ALL solutions
 
-No package will be uninstalled, which will be uninstalled in ALL solutions
+No package will be uninstalled, which will not be uninstalled in ALL solutions
 
 ***
 
 In the second solution `rustup` will be installed as package, which will not be installed in ALL solutions
 
-No package will be uninstalled, which will be uninstalled in ALL solutions
+No package will be uninstalled, which will not be uninstalled in ALL solutions
 
 ***
 
