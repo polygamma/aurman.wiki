@@ -133,6 +133,7 @@ Hence the **whole output** is of the following form:
 ```
 
 **Notice**: for the currently possible values for the package see:
+
 `src/aurman/classes.py` &rightarrow; `class Package` &rightarrow; `def __init__`
 
 
@@ -425,7 +426,9 @@ Example output for `aurmansolver -S arch-audit-git`:
 
 `DEVEL_PACKAGE` packages are AUR packages, but with a development ending as it was detected by aurman.
 
-For the possible Enum values see `src/aurman/classes.py` &rightarrow; `class PossibleTypes`
+For the possible Enum values see:
+
+`src/aurman/classes.py` &rightarrow; `class PossibleTypes`
 
 **Example explained**: 
 2 possible solutions are availabe.
@@ -484,5 +487,7 @@ In case of **no valid solution**, the content of **stdout** is not strictly defi
 ```
 
 **Notice**: For parsing of those messages see:
+
 `src/aurman/classes.py` &rightarrow; `class DepAlgoFoundProblems` and all *subclasses*
+
 `def __repr__` defines the error messages.
