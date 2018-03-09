@@ -356,7 +356,9 @@ Third and to be honest the coolest case, since it's about one package but maybe 
 Dep cycle. When finding the dep-cycle, it is possible that you reached the dep on different paths. E.g.
 
 A -> B -> C -> D -> E -> C
+
 The paths are A -> B -> C and D -> E -> C
+
 Funny to track recursively, but possible and the solution is quite nice
 
 Notice: Hence it is indeed possible to solve dep-cycles... If it is for example possible to provide E by F and F depends on nothing, we found a valid solution.
