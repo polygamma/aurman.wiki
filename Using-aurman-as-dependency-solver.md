@@ -7,7 +7,7 @@ The operation has to be `-S` or `--sync`.
 
 The command line options which will be used by the solver are:
 
-- `--devel`
+- `--devel` - **notice**: will not fetch new pkgbuilds
 - `--deep_search`
 - `--aur`
 - `--repo`
