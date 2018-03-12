@@ -7,7 +7,6 @@ The operation has to be `-S` or `--sync`.
 
 The command line options which will be used by the solver are:
 
-- `--devel`
 - `--deep_search`
 - `--aur`
 - `--repo`
