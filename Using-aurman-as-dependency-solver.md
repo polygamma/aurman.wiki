@@ -18,6 +18,7 @@ The command line options which will be used by the solver are:
 - `--ignore`
 - `--ignoregroup`
 - `-u`, `--sysupgrade`
+- `--optimistic_versioning`
 
 *explanations of those options are in the README.md of the GitHub repository*
 
