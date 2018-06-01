@@ -23,7 +23,7 @@ The command line options which will be used by the solver are:
 *explanations of those options are in the README.md of the GitHub repository*
 
 To receive the packages installed on your system not known in either repos or the aur, execute `aurmansolver` with `--show_unknown`, e.g. `aurmansolver -Su --show_unknown`.
-`aurmansolver` prints a single line containing all of those packages, space separated.
+`aurmansolver` prints a single line containing all of those packages, `\n` separated.
 
 ### Output
 
